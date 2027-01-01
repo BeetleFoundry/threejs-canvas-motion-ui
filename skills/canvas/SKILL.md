@@ -11,6 +11,16 @@ metadata:
 
 Production HTML5 2D Canvas rendering covering crisp `devicePixelRatio` backing-store sizing, `ResizeObserver` layout sync, clamped `requestAnimationFrame` loops, `Path2D` caching, and accessible fallbacks.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-canvas.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/canvas/scripts/check-canvas.mjs --json || node "$HOME/.agents/skills/canvas/scripts/check-canvas.mjs" --json || node "%USERPROFILE%/.agents/skills/canvas/scripts/check-canvas.mjs" --json || node .claude/skills/canvas/scripts/check-canvas.mjs --json || node .cursor/skills/canvas/scripts/check-canvas.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/canvas/scripts/check-canvas.mjs`, `.claude/skills/canvas/scripts/check-canvas.mjs`, `.cursor/skills/canvas/scripts/check-canvas.mjs` and global `-g` installs at `~/.agents/skills/canvas/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Managing pan/zoom camera transforms and exact pointer hit-testing via `DOMMatrix` and cached `Path2D` geometry
 - Eliminating frame jitter and memory leaks with clamped `requestAnimationFrame` loops and clean teardown
 - Pairing interactive Canvas visualizations with keyboard navigation and semantic fallback content for screen readers
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-canvas.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/canvas/scripts/check-canvas.mjs --json || node .claude/skills/canvas/scripts/check-canvas.mjs --json || node .cursor/skills/canvas/scripts/check-canvas.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/canvas/scripts/check-canvas.mjs`, `.claude/skills/canvas/scripts/check-canvas.mjs`, or `.cursor/skills/canvas/scripts/check-canvas.mjs`.)*
 
 ## Architecture & Implementation Rules
 

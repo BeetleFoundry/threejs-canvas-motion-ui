@@ -11,6 +11,16 @@ metadata:
 
 Production Three.js 3D viewport engineering covering `InstancedMesh` draw-call collapsing, `ACESFilmicToneMapping` color management, DPR clamping, and deterministic GPU memory disposal.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-threejs.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/threejs/scripts/check-threejs.mjs --json || node "$HOME/.agents/skills/threejs/scripts/check-threejs.mjs" --json || node "%USERPROFILE%/.agents/skills/threejs/scripts/check-threejs.mjs" --json || node .claude/skills/threejs/scripts/check-threejs.mjs --json || node .cursor/skills/threejs/scripts/check-threejs.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/threejs/scripts/check-threejs.mjs`, `.claude/skills/threejs/scripts/check-threejs.mjs`, `.cursor/skills/threejs/scripts/check-threejs.mjs` and global `-g` installs at `~/.agents/skills/threejs/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Eliminating WebGL memory leaks and context-loss crashes by disposing geometries, materials, textures, and renderers
 - Configuring accurate physically based color management (`SRGBColorSpace`, `ACESFilmicToneMapping`) and DPR caps
 - Integrating responsive `ResizeObserver` viewport sizing and zero-allocation animation loops in TypeScript
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-threejs.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/threejs/scripts/check-threejs.mjs --json || node .claude/skills/threejs/scripts/check-threejs.mjs --json || node .cursor/skills/threejs/scripts/check-threejs.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/threejs/scripts/check-threejs.mjs`, `.claude/skills/threejs/scripts/check-threejs.mjs`, or `.cursor/skills/threejs/scripts/check-threejs.mjs`.)*
 
 ## Architecture & Implementation Rules
 
