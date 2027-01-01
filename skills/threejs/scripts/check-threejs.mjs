@@ -4,6 +4,7 @@
 // Repository Baseline Suite: BeetleFoundry/threejs-canvas-motion-ui (edition 4c4cfa708de3)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "threejs";
 const SKILL_TITLE = "Three.js";

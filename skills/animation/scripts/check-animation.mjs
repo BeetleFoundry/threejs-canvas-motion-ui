@@ -4,6 +4,7 @@
 // Repository Baseline Suite: BeetleFoundry/threejs-canvas-motion-ui (edition a038b03f9d70)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "animation";
 const SKILL_TITLE = "Animation";

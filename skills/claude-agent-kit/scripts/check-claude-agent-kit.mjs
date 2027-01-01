@@ -4,6 +4,7 @@
 // Repository Baseline Suite: BeetleFoundry/threejs-canvas-motion-ui (edition a0ca62fb6d8f)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "claude-agent-kit";
 const SKILL_TITLE = "Claude Agent Kit";
