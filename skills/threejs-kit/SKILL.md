@@ -4,7 +4,7 @@ description: "Production Three.js 3D graphics kit implementing batched `Instance
 license: MIT
 metadata:
   category: "3D Web Graphics & WebGL/WebGPU"
-  version: "1.8.4"
+  version: "2.4.0"
 ---
 
 # Three.js Kit
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Eliminating WebGL GPU memory leaks in SPA route transitions by deterministically disposing geometries, materials, textures, and renderer contexts
 - Configuring accurate color pipelines (`SRGBColorSpace`, `ACESFilmicToneMapping`) and clamped DPR (`Math.min(devicePixelRatio, 2)`)
 - Synchronizing camera aspect ratios and renderer buffers responsively via `ResizeObserver` without layout thrash
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-threejs-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/threejs-kit/scripts/check-threejs-kit.mjs --json || node .claude/skills/threejs-kit/scripts/check-threejs-kit.mjs --json || node .cursor/skills/threejs-kit/scripts/check-threejs-kit.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/threejs-kit/scripts/check-threejs-kit.mjs`, `.claude/skills/threejs-kit/scripts/check-threejs-kit.mjs`, or `.cursor/skills/threejs-kit/scripts/check-threejs-kit.mjs`.)*
 
 ## Architecture & Implementation Rules
 

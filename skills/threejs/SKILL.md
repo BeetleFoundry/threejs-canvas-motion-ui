@@ -4,7 +4,7 @@ description: "Production Three.js 3D viewport engineering covering `InstancedMes
 license: MIT
 metadata:
   category: "Browser 3D Graphics"
-  version: "1.8.4"
+  version: "2.4.0"
 ---
 
 # Three.js
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Eliminating WebGL memory leaks and context-loss crashes by disposing geometries, materials, textures, and renderers
 - Configuring accurate physically based color management (`SRGBColorSpace`, `ACESFilmicToneMapping`) and DPR caps
 - Integrating responsive `ResizeObserver` viewport sizing and zero-allocation animation loops in TypeScript
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-threejs.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/threejs/scripts/check-threejs.mjs --json || node .claude/skills/threejs/scripts/check-threejs.mjs --json || node .cursor/skills/threejs/scripts/check-threejs.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/threejs/scripts/check-threejs.mjs`, `.claude/skills/threejs/scripts/check-threejs.mjs`, or `.cursor/skills/threejs/scripts/check-threejs.mjs`.)*
 
 ## Architecture & Implementation Rules
 
