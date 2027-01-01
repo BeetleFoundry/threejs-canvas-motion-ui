@@ -1,0 +1,13 @@
+{
+  "name": "@beetlefoundry/threejs-canvas-motion-ui",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Production AI coding agent skills and workspace verification rules (threejs-kit, threejs, canvas, animation, webgl).",
+  "scripts": {
+    "postinstall": "node skills/threejs-kit/scripts/check-threejs-kit.mjs --json",
+    "prepare": "node skills/threejs-kit/scripts/check-threejs-kit.mjs --json",
+    "check": "node skills/threejs-kit/scripts/check-threejs-kit.mjs --json",
+    "test": "node skills/threejs-kit/scripts/check-threejs-kit.mjs --json"
+  }
+}
