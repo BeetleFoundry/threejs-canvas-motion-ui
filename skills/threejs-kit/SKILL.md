@@ -16,10 +16,10 @@ Production Three.js 3D graphics kit implementing batched `InstancedMesh` renderi
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-threejs-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/threejs-kit/scripts/check-threejs-kit.mjs --json || node "$HOME/.agents/skills/threejs-kit/scripts/check-threejs-kit.mjs" --json || node "%USERPROFILE%/.agents/skills/threejs-kit/scripts/check-threejs-kit.mjs" --json || node .claude/skills/threejs-kit/scripts/check-threejs-kit.mjs --json || node .cursor/skills/threejs-kit/scripts/check-threejs-kit.mjs --json
+node .agents/skills/threejs-kit/scripts/check-threejs-kit.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/threejs-kit/scripts/check-threejs-kit.mjs`, `.claude/skills/threejs-kit/scripts/check-threejs-kit.mjs`, `.cursor/skills/threejs-kit/scripts/check-threejs-kit.mjs` and global `-g` installs at `~/.agents/skills/threejs-kit/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/threejs-kit/scripts/check-threejs-kit.mjs --json` or `node .cursor/skills/threejs-kit/scripts/check-threejs-kit.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-threejs-kit.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

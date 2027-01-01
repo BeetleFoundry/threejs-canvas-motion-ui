@@ -16,10 +16,10 @@ Production HTML5 2D Canvas rendering covering crisp `devicePixelRatio` backing-s
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-canvas.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/canvas/scripts/check-canvas.mjs --json || node "$HOME/.agents/skills/canvas/scripts/check-canvas.mjs" --json || node "%USERPROFILE%/.agents/skills/canvas/scripts/check-canvas.mjs" --json || node .claude/skills/canvas/scripts/check-canvas.mjs --json || node .cursor/skills/canvas/scripts/check-canvas.mjs --json
+node .agents/skills/canvas/scripts/check-canvas.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/canvas/scripts/check-canvas.mjs`, `.claude/skills/canvas/scripts/check-canvas.mjs`, `.cursor/skills/canvas/scripts/check-canvas.mjs` and global `-g` installs at `~/.agents/skills/canvas/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/canvas/scripts/check-canvas.mjs --json` or `node .cursor/skills/canvas/scripts/check-canvas.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-canvas.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

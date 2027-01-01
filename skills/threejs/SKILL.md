@@ -16,10 +16,10 @@ Production Three.js 3D viewport engineering covering `InstancedMesh` draw-call c
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-threejs.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/threejs/scripts/check-threejs.mjs --json || node "$HOME/.agents/skills/threejs/scripts/check-threejs.mjs" --json || node "%USERPROFILE%/.agents/skills/threejs/scripts/check-threejs.mjs" --json || node .claude/skills/threejs/scripts/check-threejs.mjs --json || node .cursor/skills/threejs/scripts/check-threejs.mjs --json
+node .agents/skills/threejs/scripts/check-threejs.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/threejs/scripts/check-threejs.mjs`, `.claude/skills/threejs/scripts/check-threejs.mjs`, `.cursor/skills/threejs/scripts/check-threejs.mjs` and global `-g` installs at `~/.agents/skills/threejs/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/threejs/scripts/check-threejs.mjs --json` or `node .cursor/skills/threejs/scripts/check-threejs.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-threejs.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
