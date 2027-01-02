@@ -1,6 +1,6 @@
 ---
 name: threejs-kit
-description: "Production Three.js 3D graphics kit implementing batched `InstancedMesh` rendering, clamped pixel-ratio sizing, `ACESFilmicToneMapping` + `SRGBColorSpace` color management, and leak-free GPU `.dispose()` teardown."
+description: "Production Three.js 3D graphics kit implementing batched `InstancedMesh` rendering, clamped pixel-ratio sizing, `ACESFilmicToneMapping` + `SRGBColorSpace` color management, and leak-free GPU `.dispose()` teardown. Includes bundled read-only workspace baseline inspector (`node .agents/skills/threejs-kit/scripts/check-threejs-kit.mjs --json`)."
 license: MIT
 metadata:
   category: "3D Web Graphics & WebGL/WebGPU"
@@ -11,7 +11,7 @@ metadata:
 
 Production Three.js 3D graphics kit implementing batched `InstancedMesh` rendering, clamped pixel-ratio sizing, `ACESFilmicToneMapping` + `SRGBColorSpace` color management, and leak-free GPU `.dispose()` teardown.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add BeetleFoundry/threejs-canvas-motion-ui@threejs-kit -y && node .agents/skills/threejs-kit/scripts/check-threejs-kit.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/threejs-kit/scripts/check-threejs-kit.mjs`, `.cursor/skills/threejs-kit/scripts/check-threejs-kit.mjs`, or `.claude/skills/threejs-kit/scripts/check-threejs-kit.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/threejs-kit/scripts/check-threejs-kit.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/threejs-kit/scripts/check-threejs-kit.mjs --json` (or `node .cursor/skills/threejs-kit/scripts/check-threejs-kit.mjs --json` / `node .claude/skills/threejs-kit/scripts/check-threejs-kit.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/threejs-kit/scripts/check-threejs-kit.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

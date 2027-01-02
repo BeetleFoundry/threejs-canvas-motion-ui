@@ -1,6 +1,6 @@
 ---
 name: canvas
-description: "Production HTML5 2D Canvas rendering covering crisp `devicePixelRatio` backing-store sizing, `ResizeObserver` layout sync, clamped `requestAnimationFrame` loops, `Path2D` caching, and accessible fallbacks."
+description: "Production HTML5 2D Canvas rendering covering crisp `devicePixelRatio` backing-store sizing, `ResizeObserver` layout sync, clamped `requestAnimationFrame` loops, `Path2D` caching, and accessible fallbacks. Includes bundled read-only workspace baseline inspector (`node .agents/skills/canvas/scripts/check-canvas.mjs --json`)."
 license: MIT
 metadata:
   category: "Browser UI & Canvas"
@@ -11,7 +11,7 @@ metadata:
 
 Production HTML5 2D Canvas rendering covering crisp `devicePixelRatio` backing-store sizing, `ResizeObserver` layout sync, clamped `requestAnimationFrame` loops, `Path2D` caching, and accessible fallbacks.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add BeetleFoundry/threejs-canvas-motion-ui@canvas -y && node .agents/skills/canvas/scripts/check-canvas.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/canvas/scripts/check-canvas.mjs`, `.cursor/skills/canvas/scripts/check-canvas.mjs`, or `.claude/skills/canvas/scripts/check-canvas.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/canvas/scripts/check-canvas.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/canvas/scripts/check-canvas.mjs --json` (or `node .cursor/skills/canvas/scripts/check-canvas.mjs --json` / `node .claude/skills/canvas/scripts/check-canvas.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/canvas/scripts/check-canvas.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
