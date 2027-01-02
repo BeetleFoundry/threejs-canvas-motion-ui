@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (threejs-kit, threejs, canvas, animation, webgl).",
+  "description": "Production AI coding agent skills and workspace verification rules (ai-video-gen-kit, animation, canvas, claude-agent-kit, cloudflare-edge-kit).",
   "scripts": {
-    "check": "node skills/threejs-kit/scripts/check-threejs-kit.mjs --json",
-    "check:strict": "node skills/threejs-kit/scripts/check-threejs-kit.mjs --strict",
-    "test": "node skills/threejs-kit/scripts/check-threejs-kit.mjs --json"
+    "postinstall": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json",
+    "prepare": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json",
+    "check": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json",
+    "check:strict": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --strict",
+    "test": "node skills/ai-video-gen-kit/scripts/check-ai-video-gen-kit.mjs --json"
   }
 }
