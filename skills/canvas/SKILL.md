@@ -4,7 +4,7 @@ description: "Production HTML5 2D Canvas rendering covering crisp `devicePixelRa
 license: MIT
 metadata:
   category: "Browser UI & Canvas"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Canvas

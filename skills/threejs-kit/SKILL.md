@@ -4,7 +4,7 @@ description: "Production Three.js 3D graphics kit implementing batched `Instance
 license: MIT
 metadata:
   category: "3D Web Graphics & WebGL/WebGPU"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Three.js Kit

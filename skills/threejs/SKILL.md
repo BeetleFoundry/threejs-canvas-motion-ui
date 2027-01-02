@@ -4,7 +4,7 @@ description: "Production Three.js 3D viewport engineering covering `InstancedMes
 license: MIT
 metadata:
   category: "Browser 3D Graphics"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Three.js
