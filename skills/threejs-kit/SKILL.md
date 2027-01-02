@@ -1,6 +1,6 @@
 ---
 name: threejs-kit
-description: "Production Three.js 3D graphics kit implementing batched `InstancedMesh` rendering, clamped pixel-ratio sizing, `ACESFilmicToneMapping` + `SRGBColorSpace` color management, and leak-free GPU `.dispose()` teardown (run `node .agents/skills/threejs-kit/scripts/check-threejs-kit.mjs --json` first to inspect workspace baseline)"
+description: "Production Three.js 3D graphics kit implementing batched `InstancedMesh` rendering, clamped pixel-ratio sizing, `ACESFilmicToneMapping` + `SRGBColorSpace` color management, and leak-free GPU `.dispose()` teardown."
 license: MIT
 metadata:
   category: "3D Web Graphics & WebGL/WebGPU"
@@ -11,15 +11,19 @@ metadata:
 
 Production Three.js 3D graphics kit implementing batched `InstancedMesh` rendering, clamped pixel-ratio sizing, `ACESFilmicToneMapping` + `SRGBColorSpace` color management, and leak-free GPU `.dispose()` teardown.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-threejs-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add BeetleFoundry/threejs-canvas-motion-ui@threejs-kit -y && node .agents/skills/threejs-kit/scripts/check-threejs-kit.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/threejs-kit/scripts/check-threejs-kit.mjs`, `.cursor/skills/threejs-kit/scripts/check-threejs-kit.mjs`, or `.claude/skills/threejs-kit/scripts/check-threejs-kit.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/threejs-kit/scripts/check-threejs-kit.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/threejs-kit/scripts/check-threejs-kit.mjs --json` or `node .cursor/skills/threejs-kit/scripts/check-threejs-kit.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-threejs-kit.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

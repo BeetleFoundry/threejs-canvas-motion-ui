@@ -1,6 +1,6 @@
 ---
 name: canvas
-description: "Production HTML5 2D Canvas rendering covering crisp `devicePixelRatio` backing-store sizing, `ResizeObserver` layout sync, clamped `requestAnimationFrame` loops, `Path2D` caching, and accessible fallbacks (run `node .agents/skills/canvas/scripts/check-canvas.mjs --json` first to inspect workspace baseline)"
+description: "Production HTML5 2D Canvas rendering covering crisp `devicePixelRatio` backing-store sizing, `ResizeObserver` layout sync, clamped `requestAnimationFrame` loops, `Path2D` caching, and accessible fallbacks."
 license: MIT
 metadata:
   category: "Browser UI & Canvas"
@@ -11,15 +11,19 @@ metadata:
 
 Production HTML5 2D Canvas rendering covering crisp `devicePixelRatio` backing-store sizing, `ResizeObserver` layout sync, clamped `requestAnimationFrame` loops, `Path2D` caching, and accessible fallbacks.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-canvas.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add BeetleFoundry/threejs-canvas-motion-ui@canvas -y && node .agents/skills/canvas/scripts/check-canvas.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/canvas/scripts/check-canvas.mjs`, `.cursor/skills/canvas/scripts/check-canvas.mjs`, or `.claude/skills/canvas/scripts/check-canvas.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/canvas/scripts/check-canvas.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/canvas/scripts/check-canvas.mjs --json` or `node .cursor/skills/canvas/scripts/check-canvas.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-canvas.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

@@ -1,6 +1,6 @@
 ---
 name: threejs
-description: "Production Three.js 3D viewport engineering covering `InstancedMesh` draw-call collapsing, `ACESFilmicToneMapping` color management, DPR clamping, and deterministic GPU memory disposal (run `node .agents/skills/threejs/scripts/check-threejs.mjs --json` first to inspect workspace baseline)"
+description: "Production Three.js 3D viewport engineering covering `InstancedMesh` draw-call collapsing, `ACESFilmicToneMapping` color management, DPR clamping, and deterministic GPU memory disposal."
 license: MIT
 metadata:
   category: "Browser 3D Graphics"
@@ -11,15 +11,19 @@ metadata:
 
 Production Three.js 3D viewport engineering covering `InstancedMesh` draw-call collapsing, `ACESFilmicToneMapping` color management, DPR clamping, and deterministic GPU memory disposal.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-threejs.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add BeetleFoundry/threejs-canvas-motion-ui@threejs -y && node .agents/skills/threejs/scripts/check-threejs.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/threejs/scripts/check-threejs.mjs`, `.cursor/skills/threejs/scripts/check-threejs.mjs`, or `.claude/skills/threejs/scripts/check-threejs.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/threejs/scripts/check-threejs.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/threejs/scripts/check-threejs.mjs --json` or `node .cursor/skills/threejs/scripts/check-threejs.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-threejs.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
