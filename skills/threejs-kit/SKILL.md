@@ -123,27 +123,27 @@ export function createInstancedScene(container: HTMLElement, instanceCount: numb
 
 ## Three.js Kit Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Three.js Kit modules, use the bundled read-only workspace inspector to inspect `package.json`, `tsconfig.json`, `vite.config.ts`, target `*.ts, *.tsx, *.js, *.mjs` files, and Three.js Kit architectural gates (`boundedInstanceCountAndDummyMatrixSetup`, `clampedDprSrgbAndAcesToneMapping`, `completeHandleDisposeTeardown`, `noRenderLoopObject3dAllocationInThreeKitHygiene`) before modifying files:
+When implementing, refactoring, or auditing Three.js Kit modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `package.json`, `tsconfig.json`, `vite.config.ts`, target `*.ts, *.tsx, *.js, *.mjs` files, and Three.js Kit architectural gates (`boundedInstanceCountAndDummyMatrixSetup`, `clampedDprSrgbAndAcesToneMapping`, `completeHandleDisposeTeardown`, `noRenderLoopObject3dAllocationInThreeKitHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/threejs-kit/scripts/check-threejs-kit.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/threejs-kit` or `.claude/skills/threejs-kit`, run the corresponding `scripts/check-threejs-kit.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/threejs-kit`, `.claude/skills/threejs-kit`, `.windsurf/skills/threejs-kit`, or `skills/threejs-kit`, replace `.agents/skills/threejs-kit` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`threejsKitWorkspaceConfigReady`, `targetFilesFound`, `boundedInstanceCountAndDummyMatrixSetup`, `clampedDprSrgbAndAcesToneMapping`, `completeHandleDisposeTeardown`, `noRenderLoopObject3dAllocationInThreeKitHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`threejsKitWorkspaceConfigReady`, `targetFilesFound`, `boundedInstanceCountAndDummyMatrixSetup`, `clampedDprSrgbAndAcesToneMapping`, `completeHandleDisposeTeardown`, `noRenderLoopObject3dAllocationInThreeKitHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `threejsKitWorkspaceConfigReady`, `targetFilesFound`, `boundedInstanceCountAndDummyMatrixSetup`, `clampedDprSrgbAndAcesToneMapping`, `completeHandleDisposeTeardown`, or `noRenderLoopObject3dAllocationInThreeKitHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Three.js Kit manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect draw-call count (`renderer.info.render.calls`), DPR bounds, color-space configuration, and `.dispose()` lifecycle hooks before adding 3D scene elements. Run `node .agents/skills/threejs-kit/scripts/check-threejs-kit.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/threejs-kit/scripts/check-threejs-kit.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect draw-call count (`renderer.info.render.calls`), DPR bounds, color-space configuration, and `.dispose()` lifecycle hooks before adding 3D scene elements.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/threejs-kit/scripts/check-threejs-kit.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/threejs-kit/scripts/check-threejs-kit.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
