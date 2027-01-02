@@ -1,6 +1,6 @@
 ---
 name: canvas
-description: "Production HTML5 2D Canvas rendering covering crisp `devicePixelRatio` backing-store sizing, `ResizeObserver` layout sync, clamped `requestAnimationFrame` loops, `Path2D` caching, and accessible fallbacks."
+description: "Production HTML5 2D Canvas rendering covering crisp `devicePixelRatio` backing-store sizing, `ResizeObserver` layout sync, clamped `requestAnimationFrame` loops, `Path2D` caching, and accessible fallbacks (run `node .agents/skills/canvas/scripts/check-canvas.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Browser UI & Canvas"

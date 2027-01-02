@@ -1,6 +1,6 @@
 ---
 name: threejs
-description: "Production Three.js 3D viewport engineering covering `InstancedMesh` draw-call collapsing, `ACESFilmicToneMapping` color management, DPR clamping, and deterministic GPU memory disposal."
+description: "Production Three.js 3D viewport engineering covering `InstancedMesh` draw-call collapsing, `ACESFilmicToneMapping` color management, DPR clamping, and deterministic GPU memory disposal (run `node .agents/skills/threejs/scripts/check-threejs.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Browser 3D Graphics"

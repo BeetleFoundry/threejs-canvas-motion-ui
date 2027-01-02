@@ -1,6 +1,6 @@
 ---
 name: threejs-kit
-description: "Production Three.js 3D graphics kit implementing batched `InstancedMesh` rendering, clamped pixel-ratio sizing, `ACESFilmicToneMapping` + `SRGBColorSpace` color management, and leak-free GPU `.dispose()` teardown."
+description: "Production Three.js 3D graphics kit implementing batched `InstancedMesh` rendering, clamped pixel-ratio sizing, `ACESFilmicToneMapping` + `SRGBColorSpace` color management, and leak-free GPU `.dispose()` teardown (run `node .agents/skills/threejs-kit/scripts/check-threejs-kit.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "3D Web Graphics & WebGL/WebGPU"
